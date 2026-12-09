@@ -1,0 +1,17 @@
+# Gradle and generated Java artifacts
+**/.gradle/
+**/build/
+**/out/
+**/run/
+*.class
+
+# Generated preview and capture files
+artifacts/screenshots/
+artifacts/*.png
+
+# Local machine and IDE state
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
