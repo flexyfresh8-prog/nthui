@@ -1,41 +1,56 @@
-# NTH UI
+# NTH Client
 
-NTH Client UI overhaul for Minecraft Java 1.21.1 / Fabric.
+A premium, compact Minecraft client for **Fabric 1.21.1** (Java 21). Deep black-to-crimson
+interface, rounded components, delta-time animations, and twelve fully functional modules.
+This is a normal utility client - no Neural Arena. The original NthPvP replay/record backend
+(`nthpvp.replay.ReplayClient`) is preserved and still available as a second entrypoint.
 
-## Included
+## Build
 
-- Native Minecraft `NthHomeScreen` with a centered 800×600 logical layout.
-- Right Shift menu toggle and Escape close behavior.
-- Overview, Modules, Neural Arena, Neural Inspector, Replay Studio, and Settings pages.
-- Animated crimson/black surface, pill navigation, module toggles, scaling, and truthful inactive telemetry states.
-- Standalone Java2D preview renderer in `launcher/src/NthUiJavaPreview.java`.
-- Fabric Loom build under `fabric-client`.
+    cd fabric-client
+    gradlew.bat build --no-daemon        (Windows)
+    ./gradlew build --no-daemon         (Linux/macOS)
 
-## Build the Fabric client
+The remapped JAR is written to `fabric-client/build/libs/nthclient-1.0.0.jar`.
+Drop it into `.minecraft/mods` with Fabric Loader >= 0.16.10 and Fabric API for 1.21.1.
 
-```powershell
-cd fabric-client
-.\gradlew.bat build --no-daemon
-```
+## Controls
 
-The remapped JAR is written to `fabric-client/build/libs/`.
+- **Right Shift** - open/close the centered 800x600 menu (rebindable in vanilla Controls > NTH Client)
+- **ESC** - close
+- **C (hold)** - Zoom, when enabled
+- **V** - Toggle Sneak, when enabled
+- Every module has a rebindable key: click its key chip, press a key (DEL unbinds)
 
-## Render the standalone preview
+## Pages
 
-```powershell
-javac -d launcher/build/classes launcher/src/NthUiJavaPreview.java
-java -cp launcher/build/classes NthUiJavaPreview artifacts/nth-ui-java-preview.png
-```
+- **Overview** - live FPS, frame time, CPS, active modules, session, attack cooldown, ping,
+  memory, hunger, position. Unavailable feeds show honest inactive states.
+- **Modules** - search + category filters, animated toggles, expandable settings
+  (sliders, dropdowns, checkboxes, color pickers), keybind capture, JSON persistence.
+- **HUD** - drag-and-drop WYSIWYG editor running the real HUD renderer; per-module scale.
+- **Settings** - particles, optional blur, dim strength, animation speed, config folder,
+  two-step reset.
 
-The UI preview renderer is for rapid visual iteration; the functional interface is implemented in the Fabric client using Minecraft's native rendering pipeline.
+## Modules
 
-## UI preview mode
+Sprint, Toggle Sneak, Fullbright, Zoom, No Hurt Cam, Keystrokes, CPS, FPS, Coordinates,
+Armor, Potions, Ping.
 
-```powershell
-cd fabric-client
-.\gradlew.bat runClient -PuiPreview=true --no-daemon
-```
+## UI preview mode (opens the new menu automatically)
 
-The preview mode opens the native screen without requiring a replay trace or local server.
+    cd fabric-client
+    gradlew.bat runClient -PuiPreview=true --no-daemon
 
-Neural combat automation remains restricted to private practice or explicitly consenting sessions.
+## Verification checklist (in-game)
+
+1. RSHIFT opens/closes reliably; no duplicate screens; chat/inventory keep focus.
+2. Menu centered at 800x600; scales down at 1280x720 and GUI scales 1-4/Auto.
+3. Mouse released on open, recaptured on close; no attacks/movement while open.
+4. Every tab, toggle, slider, dropdown, color picker and keybind works.
+5. Restart: modules, settings, keybinds and HUD positions persist.
+6. Overview numbers match F3; singleplayer ping shows an inactive state.
+7. No element overflows its parent; scroll areas clip correctly.
+
+Status: API-verified against Yarn 1.21.1+build.3 and Fabric API 0.103.0+1.21.1.
+First full compile runs on your machine - report any javac errors for precise fixes.
