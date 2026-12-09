@@ -1,10 +1,28 @@
 {
   "schemaVersion": 1,
-  "id": "nthpvp-replay",
+  "id": "nthclient",
   "version": "${version}",
-  "name": "NthPvP Minecraft Replay",
-  "description": "Unattended offscreen NthPvP replay playback",
+  "name": "NTH Client",
+  "description": "Premium compact Minecraft client. RSHIFT to open. Includes the NthPvP replay backend.",
+  "authors": [
+    "flexyfresh8-prog"
+  ],
+  "license": "MIT",
+  "icon": "assets/nthclient/icon.png",
   "environment": "client",
-  "entrypoints": { "client": ["nthpvp.replay.ReplayClient"] },
-  "depends": { "fabricloader": ">=0.16.10", "fabric-api": "*", "minecraft": "1.21.x" }
+  "entrypoints": {
+    "client": [
+      "dev.nth.client.NthClient",
+      "nthpvp.replay.ReplayClient"
+    ]
+  },
+  "mixins": [
+    "nthclient.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "fabric-api": "*",
+    "minecraft": "1.21.x",
+    "java": ">=21"
+  }
 }

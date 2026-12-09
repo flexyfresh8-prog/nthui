@@ -1,0 +1,16 @@
+{
+  "key.nthclient.menu": "Open NTH Menu",
+  "key.nthclient.zoom": "Zoom (hold)",
+  "category.nthclient": "NTH Client",
+  "key.nthclient.sprint": "Sprint",
+  "key.nthclient.togglesneak": "Toggle Sneak",
+  "key.nthclient.fullbright": "Fullbright",
+  "key.nthclient.nohurtcam": "No Hurt Cam",
+  "key.nthclient.keystrokes": "Keystrokes HUD",
+  "key.nthclient.cps": "CPS HUD",
+  "key.nthclient.fps": "FPS HUD",
+  "key.nthclient.coords": "Coordinates HUD",
+  "key.nthclient.armor": "Armor HUD",
+  "key.nthclient.potions": "Potions HUD",
+  "key.nthclient.ping": "Ping HUD"
+}

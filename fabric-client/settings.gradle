@@ -5,4 +5,4 @@ pluginManagement {
         mavenCentral()
     }
 }
-rootProject.name = 'nthpvp-minecraft-replay'
+rootProject.name = 'nthclient'

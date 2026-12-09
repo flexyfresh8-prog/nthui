@@ -77,7 +77,6 @@ public final class ReplayClient implements ClientModInitializer {
     private static int connectPort;
     private static OtherClientPlayerEntity leftEntity;
     private static OtherClientPlayerEntity rightEntity;
-    private static KeyBinding openUiKey;
     private static boolean uiPreview;
     private static boolean previewOpened;
     private static int previewTicks;
@@ -85,8 +84,6 @@ public final class ReplayClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         uiPreview = Boolean.getBoolean("nthpvp.uiPreview");
-        openUiKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.nthclient.open_ui", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "category.nthclient"));
         String trace = System.getProperty("nthpvp.trace", "");
         String fps = System.getProperty("nthpvp.fps", "60");
         targetFps = Integer.parseInt(fps);
@@ -124,19 +121,15 @@ public final class ReplayClient implements ClientModInitializer {
     }
 
     private void onTick(MinecraftClient client) {
-        if (openUiKey != null && openUiKey.wasPressed()) {
-            client.setScreen(client.currentScreen instanceof NthHomeScreen ? null : new NthHomeScreen());
-            previewOpened = true;
-        }
         if (uiPreview) {
             if (!previewOpened) {
-                client.setScreen(new NthHomeScreen());
+                client.setScreen(new dev.nth.client.ui.NthScreen());
                 previewOpened = true;
                 previewTicks = 0;
             } else {
                 previewTicks++;
                 if (previewTicks == 120) {
-                    client.setScreen(new NthHomeScreen());
+                    client.setScreen(new dev.nth.client.ui.NthScreen());
                 } else if (previewTicks == 180) {
                     File captureDir = new File(System.getProperty("nthpvp.uiCaptureDir", "Q:\\NTHClient\\artifacts"));
                     captureDir.mkdirs();
