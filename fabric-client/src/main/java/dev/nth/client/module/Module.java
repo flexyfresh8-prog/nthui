@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Module {
-    public enum Category { MOVEMENT, RENDER, HUD }
+    public enum Category { MOVEMENT, RENDER, HUD, VISUALS, PVP, COSMETICS, PERFORMANCE }
     public final String id, name, description;
     public final Category category;
     private boolean enabled;

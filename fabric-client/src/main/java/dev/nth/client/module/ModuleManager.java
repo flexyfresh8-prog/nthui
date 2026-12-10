@@ -17,6 +17,7 @@ public class ModuleManager {
         reg(new ZoomModule()); reg(new NoHurtCamModule()); reg(new KeystrokesModule());
         reg(new CpsModule()); reg(new FpsModule()); reg(new CoordsModule());
         reg(new ArmorModule()); reg(new PotionsModule()); reg(new PingModule());
+        reg(new HitboxModule()); reg(new HitRangeModule()); reg(new LookDirModule()); reg(new CapeModule());
         KeyBinding.updateKeysByCode();
         for (Module m : modules.values()) m.applyPersistedState();
     }

@@ -1,6 +1,7 @@
 package dev.nth.client;
 import dev.nth.client.config.Config;
 import dev.nth.client.module.ModuleManager;
+import dev.nth.client.render.WorldVisualizer;
 import dev.nth.client.telemetry.Telemetry;
 import dev.nth.client.ui.NthScreen;
 import net.fabricmc.api.ClientModInitializer;
@@ -37,6 +38,7 @@ public class NthClient implements ClientModInitializer {
         modules = new ModuleManager(config);
         config.load();
         modules.registerAll();
+        WorldVisualizer.init();
         menuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding("key.nthclient.menu", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, "category.nthclient"));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             boolean pressed = false;
