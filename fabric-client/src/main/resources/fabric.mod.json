@@ -3,7 +3,7 @@
   "id": "nthclient",
   "version": "${version}",
   "name": "NTH Client",
-  "description": "Premium compact Minecraft client. RSHIFT to open. Includes the NthPvP replay backend.",
+  "description": "Premium compact Minecraft client on owo-ui. RSHIFT to open. Includes the NthPvP replay backend.",
   "authors": [
     "flexyfresh8-prog"
   ],
@@ -23,6 +23,7 @@
     "fabricloader": ">=0.16.10",
     "fabric-api": "*",
     "minecraft": "1.21.x",
-    "java": ">=21"
+    "java": ">=21",
+    "owo": ">=0.12"
   }
 }
